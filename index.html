@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автомобильный каталог</title>
+    <style>
+        /* Mobile First стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: #1e40af;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .site-name {
+            font-size: 18px;
+        }
+        
+        nav {
+            background: #1e3a8a;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        nav li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .container {
+            flex: 1;
+            padding: 15px;
+        }
+        
+        section {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+            margin-bottom: 15px;
+            color: #1e3a8a;
+        }
+        
+        /* Таблица */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        thead {
+            background: #1e40af;
+            color: white;
+        }
+        
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+        
+        /* Список ссылок */
+        .links-list {
+            list-style: none;
+        }
+        
+        .links-list li {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        
+        .links-list img {
+            border-radius: 8px;
+            transition: 0.3s;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .links-list img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Форма */
+        form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        form label {
+            display: block;
+            margin-top: 10px;
+        }
+        
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+            font-size: 16px;
+        }
+        
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        input[type="submit"] {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 18px;
+            width: auto;
+        }
+        
+        input[type="submit"]:hover {
+            background: #1e3a8a;
+        }
+        
+        footer {
+            background: #1e40af;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        /* Изменение порядка элементов для мобильных */
+        .mobile-order {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .table-section {
+            order: 1;
+        }
+        
+        .links-section {
+            order: 2;
+        }
+        
+        .form-section {
+            order: 3;
+        }
+        
+        /* Медиа-запросы для планшетов и десктопов */
+        @media (min-width: 768px) {
+            header {
+                padding: 20px;
+            }
+            
+            .logo {
+                font-size: 28px;
+            }
+            
+            .site-name {
+                font-size: 22px;
+            }
+            
+            nav ul {
+                flex-direction: row;
+                justify-content: center;
+                gap: 25px;
+            }
+            
+            nav li {
+                border-bottom: none;
+            }
+            
+            nav a {
+                padding: 10px 15px;
+            }
+            
+            .container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 25px auto;
+                padding: 20px;
+            }
+            
+            section {
+                padding: 20px;
+                margin-bottom: 30px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+            
+            h2 {
+                border-left: 6px solid #2563eb;
+                margin-top: 40px;
+            }
+            
+            th, td {
+                padding: 12px;
+            }
+            
+            form input, form select, form textarea {
+                max-width: 400px;
+            }
+            
+            /* Возвращаем исходный порядок элементов */
+            .mobile-order {
+                display: block;
+            }
+            
+            .table-section, .links-section, .form-section {
+                order: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="logo">Лого</div>
+    <div class="site-name">Название сайта</div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#main">Ссылка меню 1</a></li>
+        <li><a href="#catalog">Ссылка 2</a></li>
+        <li><a href="#table">Ссылка 3</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <main class="mobile-order">
+        <section id="table" class="table-section">
+            <h2>Таблица</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Марка машины</th>
+                        <th>Класс</th>
+                        <th>Модель</th>
+                        <th>Страна производства</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Toyota</td><td>Седан</td><td>Camry</td><td>Япония</td></tr>
+                    <tr><td>2</td><td>Volkswagen</td><td>Хэтчбек</td><td>Golf</td><td>Германия</td></tr>
+                    <tr><td>3</td><td>Ford</td><td>Внедорожник</td><td>Explorer</td><td>США</td></tr>
+                    <tr><td>4</td><td>Hyundai</td><td>Кроссовер</td><td>Tucson</td><td>Южная Корея</td></tr>
+                    <tr><td>5</td><td>BMW</td><td>Премиум</td><td>X5</td><td>Германия</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="links" class="links-section">
+            <h2>Список гиперссылок</h2>
+            <ul class="links-list">
+                <li><a href="http://www.kubsu.ru/" target="_blank">Абсолютная гиперссылка на КубГУ</a></li>
+                <li><a href="https://www.kubsu.ru/" target="_blank">Абсолютная гиперссылка на КубГУ</a></li>
+                <li>
+                    <a href="https://www.kubsu.ru" target="_blank">
+                        <img src="https://via.placeholder.com/300x200" alt="Пример изображения" width="300" height="200">
+                    </a>
+                </li>
+                <li><a href="#forma">Сокращенная ссылка на внутреннюю страницу</a></li>
+                <li><a href="#top">Сокращенная ссылка на главную страницу</a></li>
+                <li><a href="#section">Ссылка на фрагмент текущей страницы</a></li>
+                <li><a href="https://www.kubsu.ru/ru/user/password" target="_blank">Ссылка с параметрами</a></li>
+                <li><a href="https://kubsu.ru/node/44?id=185" target="_blank">Ссылка с id</a></li>
+                <li><a href="https://www.kubsu.ru/ru/studlife" target="_blank">Страница в каталоге</a></li>
+                <li><a href="https://kubsu.ru/ru/education" target="_blank">Страница в каталоге</a></li>
+                <li class="image-map-container">
+                    <img src="https://via.placeholder.com/600x400" width="600" usemap="#image-map" alt="Карта изображений">
+                    <map name="image-map">
+                        <area target="_blank" href="https://www.kubsu.ru/ru/sveden" coords="29,36,305,320" shape="rect">
+                        <area target="_blank" href="https://www.kubsu.ru/ru/node/21" coords="453,176,126" shape="circle">
+                    </map>
+                </li>
+                <li><a href="">Ссылка с пустым href</a></li>
+                <li><a>Ссылка без href</a></li>
+                <li><a href="https://site.com" rel="nofollow" target="_blank">nofollow ссылка</a></li>
+                <li>
+                    <ol>
+                        <li><a href="https://www.kubsu.ru/ru" target="_blank">КубГУ</a></li>
+                        <li><a href="https://www.kubsu.ru/ru/abitur" target="_blank">Абитуриентам</a></li>
+                        <li><a href="https://www.kubsu.ru/ru/education" target="_blank">Образование</a></li>
+                    </ol>
+                </li>
+                <li><a href="ftp://ftp.kubsu.ru/documents/price_list.pdf" target="_blank">FTP ссылка</a></li>
+            </ul>
+        </section>
+
+        <section id="form" class="form-section">
+            <h2>Форма</h2>
+            <form action="/submit_form" method="post">
+                <label for="fio">ФИО:</label>
+                <input required type="text" id="fio" name="fio">
+
+                <label for="phone">Телефон:</label>
+                <input required type="tel" id="phone" name="phone">
+
+                <label for="email">Email:</label>
+                <input required type="email" id="email" name="email">
+
+                <label for="dob">Дата рождения:</label>
+                <input required type="date" id="dob" name="dob">
+
+                <label>Пол:</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="gender" value="male">
+                    <label for="male">Мужчина</label>
+                </div>
+                <div class="radio-group">
+                    <input required type="radio" id="female" name="gender" value="female">
+                    <label for="female">Женщина</label>
+                </div>
+
+                <label for="languages">Любимый язык программирования:</label>
+                <select id="languages" name="languages" multiple>
+                    <option value="Pascal">Pascal</option>
+                    <option value="C">C</option>
+                    <option value="C++">C++</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="PHP">PHP</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="Haskell">Haskell</option>
+                    <option value="Clojure">Clojure</option>
+                    <option value="Prolog">Prolog</option>
+                    <option value="Scala">Scala</option>
+                </select>
+
+                <label for="bio">Биография:</label>
+                <textarea id="bio" name="bio"></textarea><br>
+
+                <div class="checkbox-group">
+                    <input required type="checkbox" id="contract" name="contract">
+                    <label for="contract">С контрактом ознакомлен (а):</label>
+                </div>
+
+                <input type="submit" value="Сохранить">
+            </form>
+        </section>
+    </main>
+</div>
+
+<footer>
+    <p>(с) Сергей Синица</p>
+</footer>
+</body>
+</html>
